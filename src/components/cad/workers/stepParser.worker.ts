@@ -14,7 +14,9 @@ function getOcct() {
   if (!occtPromise) {
     occtPromise = import('occt-import-js').then((mod) =>
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (mod as any).default({ locateFile: () => '/occt-import-js.wasm' })
+      (mod as any).default({
+        locateFile: () => new URL('/occt-import-js.wasm', self.location.origin).href,
+      })
     );
   }
   return occtPromise;

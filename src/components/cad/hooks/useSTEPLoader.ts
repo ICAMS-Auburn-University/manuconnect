@@ -196,13 +196,8 @@ export function useSTEPLoader(storagePath: string | null): STEPLoadResult {
   const [error, setError] = useState<string | null>(null);
   const [snapshotUrl, setSnapshotUrl] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
-  const loadedPathRef = useRef<string | null>(null);
 
   const loadStep = useCallback(async (path: string) => {
-    if (loadedPathRef.current === path) {
-      return; // Already loaded
-    }
-    loadedPathRef.current = path;
     setIsLoading(true);
     setError(null);
     setMesh(null);
@@ -248,7 +243,6 @@ export function useSTEPLoader(storagePath: string | null): STEPLoadResult {
       const message =
         err instanceof Error ? err.message : 'Failed to load STEP file';
       setError(message);
-      loadedPathRef.current = null;
     } finally {
       if (!controller.signal.aborted) {
         setIsLoading(false);
@@ -264,7 +258,6 @@ export function useSTEPLoader(storagePath: string | null): STEPLoadResult {
       setSnapshotUrl(null);
       setError(null);
       setIsLoading(false);
-      loadedPathRef.current = null;
       return;
     }
 
